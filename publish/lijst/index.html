@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Aanmeldingen · On My Way Home</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 24px 80px; background: #000000; color: #ffffff; font: 400 15px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 880px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font: 400 34px/1.2 Georgia, serif; letter-spacing: -.02em; }
+    .sub { margin: 0 0 32px; color: #9a9a9a; }
+    label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #9a9a9a; }
+    .login { display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px; }
+    input[type=password] { flex: 1 1 240px; min-width: 0; padding: 12px 14px; border: 1px solid #3d3d3d; border-radius: 0; background: none; color: inherit; font: inherit; }
+    input:focus-visible, button:focus-visible { outline: 1px solid #ffffff; outline-offset: 3px; }
+    button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid #ffffff; border-radius: 0; background: #ffffff; color: #000000; font: 500 14px/1 system-ui, sans-serif; cursor: pointer; }
+    button.ghost { background: none; color: #ffffff; border-color: #3d3d3d; }
+    button.ghost:hover { border-color: #ffffff; color: #ffffff; }
+    button.del { padding: 8px; border-color: transparent; background: none; color: #9a9a9a; }
+    button.del:hover { color: #ffffff; }
+    button[disabled] { opacity: .5; cursor: default; }
+    .icon { width: 16px; height: 16px; flex: none; }
+    .msg { margin: 16px 0 0; color: #ffffff; min-height: 1.6em; }
+    .totals { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 24px; padding: 20px 0; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; }
+    .totals div { min-width: 120px; }
+    .totals strong { display: block; font: 400 34px/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+    .totals span { color: #9a9a9a; font-size: 13px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 10px 12px 10px 0; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #9a9a9a; border-bottom: 1px solid #2a2a2a; white-space: nowrap; }
+    td { padding: 12px 12px 12px 0; border-bottom: 1px solid #1c1c1c; vertical-align: middle; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    td.t { color: #9a9a9a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td a { color: inherit; text-underline-offset: 4px; }
+    .empty { padding: 32px 0; color: #9a9a9a; }
+    h2 { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #9a9a9a; }
+    .stats { margin: 0 0 56px; }
+    .stats .wrap { margin-bottom: 32px; }
+    .note { margin: 0 0 32px; max-width: 640px; color: #9a9a9a; font-size: 13px; line-height: 1.6; }
+    .balk { width: 30%; padding-right: 0; }
+    .balk span { display: inline-block; height: 4px; vertical-align: middle; background: #ffffff; }
+    td.d { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 600px) {
+      th { padding-right: 8px; font-size: 10px; letter-spacing: 0; }
+      td { padding-right: 8px; font-size: 14px; }
+      td:first-child { white-space: nowrap; }
+      td.t { white-space: normal; }
+      .balk { display: none; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aanmeldingen</h1>
+    <p class="sub">On My Way Home · 23 en 24 december</p>
+
+    <form id="login" autocomplete="off">
+      <label for="token">Toegangscode</label>
+      <div class="login">
+        <input id="token" type="password" required autocomplete="off" spellcheck="false">
+        <button type="submit">Toon lijst <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.5L20.5 12L14 18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12H3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <section id="list" hidden>
+      <div class="stats">
+        <h2>Bezoek en aanmeldingen</h2>
+        <div class="totals" id="stat-totals"></div>
+        <p class="note">Een bezoek is een browsersessie op de hoofdpagina met JavaScript aan, geen uniek persoon: wie de site later opnieuw opent, telt opnieuw. Wie JavaScript uit heeft, telt niet mee, maar kan zich wel aanmelden. De verhouding is aanmeldingen gedeeld door bezoeken, geen precieze conversie. De bron komt uit de link (de QR-code op de flyer is ?utm_source=flyer); zonder bron is het direct.</p>
+        <div class="wrap">
+          <table>
+            <thead><tr><th>Bron</th><th class="n">Bezoeken</th><th class="n">Aanmeldingen</th><th class="n">Personen</th><th class="n">Verhouding</th></tr></thead>
+            <tbody id="bron-rows"></tbody>
+          </table>
+        </div>
+        <h2>Per dag</h2>
+        <div class="wrap">
+          <table>
+            <thead><tr><th>Datum</th><th class="n">Bezoeken</th><th class="n">Waarvan flyer</th><th class="n">Aanmeldingen</th><th class="balk"><span hidden>Bezoeken als balk</span></th></tr></thead>
+            <tbody id="dag-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="dag-empty" hidden>Nog geen bezoeken of aanmeldingen geteld.</p>
+      </div>
+
+      <h2>Aanmeldingen per avond</h2>
+      <div class="totals" id="totals"></div>
+      <div class="bar">
+        <button class="ghost" type="button" id="reload">Vernieuwen</button>
+        <button class="ghost" type="button" id="csv">Download CSV <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.5 14L12 20.5M12 20.5L5.5 14M12 20.5V3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="wrap">
+        <table>
+          <thead><tr><th>Avond</th><th>Naam</th><th class="n">Personen</th><th>Bron</th><th>Aangemeld</th><th><span hidden>Verwijderen</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Nog geen aanmeldingen.</p>
+    </section>
+  </main>
+  <script>
+  (function(){
+    var token='',data=[],stats=null;
+    var msg=document.getElementById('msg'),list=document.getElementById('list'),rows=document.getElementById('rows');
+    var TRASH='<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6L5.5 21.5H18.5L19.5 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 10.5V16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 10.5V16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5.5H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.54834 5.4171C8.82587 3.76155 10.2656 2.5 12 2.5C13.7344 2.5 15.1742 3.76155 15.4517 5.4171" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function api(method,query){
+      return fetch('/api/lijst'+(query||''),{method:method,headers:{'Authorization':'Bearer '+token,'Accept':'application/json'},cache:'no-store'})
+        .then(function(res){
+          if(res.status===401)throw new Error('Toegangscode klopt niet.');
+          if(!res.ok)throw new Error('Er ging iets mis ('+res.status+').');
+          return res.json();
+        });
+    }
+    function when(iso){
+      var d=new Date(iso);
+      return isNaN(d)?iso:d.toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    }
+    function cell(text,cls){var td=document.createElement('td');if(cls)td.className=cls;td.textContent=text;return td;}
+    function total(label,items){
+      var div=document.createElement('div'),s=document.createElement('strong'),sp=document.createElement('span');
+      s.textContent=items.reduce(function(n,r){return n+r.aantal;},0);
+      sp.textContent=label+' · '+items.length+(items.length===1?' aanmelding':' aanmeldingen');
+      div.appendChild(s);div.appendChild(sp);return div;
+    }
+    function nl(n){return Number(n).toLocaleString('nl-NL');}
+    function ratio(a,b){return b>0?(a/b*100).toLocaleString('nl-NL',{maximumFractionDigits:1})+'%':'–';}
+    function dag(iso){
+      var d=new Date(iso+'T12:00:00Z');
+      return isNaN(d)?iso:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+    }
+    function stat(value,label){
+      var div=document.createElement('div'),s=document.createElement('strong'),sp=document.createElement('span');
+      s.textContent=value;sp.textContent=label;div.appendChild(s);div.appendChild(sp);return div;
+    }
+    function renderStats(){
+      var o=stats||{bezoeken:0,aanmeldingen:0,personen:0,bronnen:[],dagen:[]};
+      var t=document.getElementById('stat-totals');t.textContent='';
+      t.appendChild(stat(nl(o.bezoeken),'Bezoeken (sessies)'));
+      t.appendChild(stat(nl(o.aanmeldingen),'Aanmeldingen · '+nl(o.personen)+(o.personen===1?' persoon':' personen')));
+      t.appendChild(stat(ratio(o.aanmeldingen,o.bezoeken),'Aanmeldingen gedeeld door bezoeken'));
+      var br=document.getElementById('bron-rows');br.textContent='';
+      o.bronnen.forEach(function(b){
+        var tr=document.createElement('tr');
+        tr.appendChild(cell(b.bron));
+        tr.appendChild(cell(nl(b.bezoeken),'n'));
+        tr.appendChild(cell(nl(b.aanmeldingen),'n'));
+        tr.appendChild(cell(nl(b.personen),'n'));
+        tr.appendChild(cell(ratio(b.aanmeldingen,b.bezoeken),'n'));
+        br.appendChild(tr);
+      });
+      var dr=document.getElementById('dag-rows');dr.textContent='';
+      var max=o.dagen.reduce(function(m,d){return Math.max(m,d.bezoeken);},0);
+      o.dagen.forEach(function(d){
+        var tr=document.createElement('tr');
+        tr.appendChild(cell(dag(d.datum),'d'));
+        tr.appendChild(cell(nl(d.bezoeken),'n'));
+        tr.appendChild(cell(nl(d.flyer),'n'));
+        tr.appendChild(cell(nl(d.aanmeldingen),'n'));
+        var bar=document.createElement('td'),span=document.createElement('span');
+        bar.className='balk';span.style.width=(max>0?d.bezoeken/max*100:0)+'%';bar.appendChild(span);tr.appendChild(bar);
+        dr.appendChild(tr);
+      });
+      document.getElementById('dag-empty').hidden=o.dagen.length>0;
+    }
+    function render(){
+      renderStats();
+      rows.textContent='';
+      data.forEach(function(r){
+        var tr=document.createElement('tr');
+        tr.appendChild(cell(r.avond+' dec'));
+        tr.appendChild(cell(r.naam));
+        tr.appendChild(cell(String(r.aantal),'n'));
+        tr.appendChild(cell(r.bron||'direct'));
+        tr.appendChild(cell(when(r.aangemaakt),'t'));
+        var act=document.createElement('td'),b=document.createElement('button');
+        b.type='button';b.className='del';b.innerHTML=TRASH;b.setAttribute('aria-label','Verwijder aanmelding van '+r.naam);
+        b.addEventListener('click',function(){
+          if(!confirm('Aanmelding van '+r.naam+' ('+r.avond+' december) verwijderen?'))return;
+          b.disabled=true;
+          api('DELETE','?id='+encodeURIComponent(r.id)).then(load).catch(function(e){msg.textContent=e.message;b.disabled=false;});
+        });
+        act.appendChild(b);tr.appendChild(act);
+        rows.appendChild(tr);
+      });
+      var totals=document.getElementById('totals');totals.textContent='';
+      totals.appendChild(total('Woensdag 23 december',data.filter(function(r){return r.avond==='23';})));
+      totals.appendChild(total('Donderdag 24 december',data.filter(function(r){return r.avond==='24';})));
+      totals.appendChild(total('Totaal personen',data));
+      document.getElementById('empty').hidden=data.length>0;
+    }
+    function load(){
+      msg.textContent='';
+      return api('GET').then(function(j){
+        data=j.aanmeldingen||[];stats=j.overzicht||null;
+        document.getElementById('login').hidden=true;list.hidden=false;render();
+      });
+    }
+    document.getElementById('login').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      token=document.getElementById('token').value.trim();
+      load().catch(function(e){msg.textContent=e.message;});
+    });
+    document.getElementById('reload').addEventListener('click',function(){load().catch(function(e){msg.textContent=e.message;});});
+    document.getElementById('csv').addEventListener('click',function(){
+      // Voorloop-apostrof bij = + - @ voorkomt dat Excel een naam als formule uitvoert.
+      function q(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+      var lines=[['avond','naam','personen','bron','aangemeld'].join(';')];
+      data.forEach(function(r){lines.push([q(r.avond+' december'),q(r.naam),r.aantal,q(r.bron||'direct'),q(r.aangemaakt)].join(';'));});
+      var url=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+      var a=document.createElement('a');a.href=url;a.download='aanmeldingen-on-my-way-home.csv';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    });
+  })();
+  </script>
+</body>
+</html>

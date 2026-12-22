@@ -1,0 +1,9 @@
+# On My Way Home (kerstmusical). Alleen dit Pages-project.
+name = "on-the-way-musical"
+pages_build_output_dir = "publish"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "on-my-way-home-aanmeldingen"
+database_id = "362b321f-da11-4081-afa6-2e23e4086409"

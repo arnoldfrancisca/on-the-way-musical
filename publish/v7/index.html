@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="nl">
+<!-- otw-variant: v7 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On The Way · een kerstmusical · De Deur, Den Bosch</title>
+  <meta name="otw-variant" content="v7">
+  <meta name="description" content="On The Way, een kerstmusical. Woensdag 23 en donderdag 24 december, aanvang 19.30 uur. De Deur, Den Bosch.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 38'%3E%3Cpath d='M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z' fill='%238a5c0c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2ecdf;
+      --ink: #1b1813;
+      --soft: #5a5347;
+      --ochre: #8a5c0c;
+      --light-top: #e9dab6;
+      --light-mid: #f2e2b9;
+      --light-floor: #fdefc9;
+      --serif: 'Bodoni Moda', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --door: 92px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, p, table { margin: 0; padding: 0; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+
+    .meta {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Poster: title, a few lines, and the doorway standing on the rule. */
+    .poster {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--door);
+      column-gap: 20px;
+      padding-top: 28px;
+      border-bottom: 1px solid var(--ink);
+    }
+    h1 {
+      grid-column: 1 / -1;
+      font: 400 clamp(64px, 22vw, 132px)/.9 var(--serif);
+      letter-spacing: -.06em;
+    }
+    h1 span { display: block; }
+    h1 i { letter-spacing: -.04em; }
+
+    .lede {
+      align-self: end;
+      padding: 40px 0 28px;
+    }
+    .premise {
+      margin-top: 14px;
+      font: 400 clamp(19px, 5.2vw, 30px)/1.35 var(--serif);
+    }
+    .place {
+      margin-top: 22px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .door {
+      align-self: end;
+      padding-top: 36px;
+    }
+    .star {
+      display: block;
+      width: 48px;
+      height: 76px;
+      margin: 0 auto 24px;
+      color: var(--ochre);
+    }
+    .frame {
+      height: clamp(230px, 46vh, 300px);
+      border: 1px solid var(--ink);
+      border-bottom: 0; /* the poster rule is the threshold */
+    }
+    .glow {
+      height: 100%;
+      background: linear-gradient(to bottom, var(--light-top), var(--light-mid) 55%, var(--light-floor));
+    }
+
+    /* Story and dates share one two-column rhythm on wide screens. */
+    .block { padding: 56px 0 64px; }
+    .block + .block { border-top: 1px solid var(--ink); }
+    h2.meta { margin-bottom: 20px; color: var(--ink); }
+
+    .story p {
+      max-width: 30em;
+      font-size: 17px;
+    }
+    .story p + p { margin-top: 14px; }
+    .story .quote {
+      max-width: 13em;
+      margin-top: 44px;
+      font: italic 400 clamp(27px, 7vw, 44px)/1.25 var(--serif);
+      letter-spacing: -.02em;
+    }
+
+    table {
+      width: 100%;
+      max-width: 640px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 16px 12px 16px 0;
+      vertical-align: baseline;
+      border-bottom: 1px solid var(--ink);
+      font-weight: 400;
+    }
+    th:last-child, td:last-child { padding-right: 0; text-align: right; }
+    thead th {
+      padding: 0 12px 10px 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    tbody th { font-size: 15px; line-height: 1.4; }
+    tbody th small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .datum {
+      font: 400 clamp(21px, 5.6vw, 38px)/1.1 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .uur { font-size: 15px; }
+    .after-table {
+      margin-top: 24px;
+      font-size: 17px;
+    }
+    .after-table + .meta { margin-top: 6px; }
+
+    .site-footer { padding: 20px 0 32px; border-top: 1px solid var(--ink); }
+    .site-footer .meta { letter-spacing: .1em; }
+
+    @media (min-width: 760px) {
+      :root { --door: clamp(130px, 15vw, 180px); }
+      .wrap { padding: 0 40px; }
+      .poster {
+        column-gap: 56px;
+        grid-template-rows: auto 1fr;
+        min-height: min(92vh, 860px);
+        padding-top: 40px;
+      }
+      h1 {
+        grid-column: 1;
+        font-size: clamp(110px, 15.5vw, 216px);
+      }
+      .lede { grid-column: 1; padding-bottom: 44px; }
+      .door { grid-column: 2; grid-row: 1 / 3; padding-top: 0; }
+      .frame { height: clamp(320px, 58vh, 540px); }
+      .place { font-size: 16px; }
+
+      .block {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 40px;
+        padding: 80px 0 96px;
+      }
+      .block > h2 { grid-column: 1; margin: 6px 0 0; }
+      .block > div { grid-column: 2; }
+      tbody th { font-size: 16px; }
+      .uur { font-size: 16px; }
+    }
+
+    /* Motion states. Only applied when JS runs and motion is allowed. */
+    .js-anim .star,
+    .js-anim .glow,
+    .js-anim [data-reveal] { opacity: 0; }
+  </style>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="poster" aria-labelledby="title">
+      <h1 id="title"><span>On <i>the</i></span><span>Way</span></h1>
+
+      <div class="lede">
+        <p class="meta">Een kerstmusical</p>
+        <p class="premise">De laatste trein rijdt niet. Maar ergens brandt nog licht.</p>
+        <p class="place">De Deur, Den Bosch<br>23 en 24 december · 19.30 uur</p>
+      </div>
+
+      <div class="door" aria-hidden="true">
+        <svg class="star" viewBox="0 0 24 38" focusable="false">
+          <path d="M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z" fill="currentColor"/>
+        </svg>
+        <div class="frame"><div class="glow"></div></div>
+      </div>
+    </section>
+
+    <section class="block story" aria-labelledby="verhaal">
+      <h2 class="meta" id="verhaal">Het verhaal</h2>
+      <div data-reveal>
+        <p>Het is 24 december. Sam wil naar huis, maar de laatste trein rijdt vanavond niet.</p>
+        <p>Sam gaat te voet, de nacht in. Boven de weg staat één ster.</p>
+        <p>Aan het einde van de weg staat een huis. Vol. Toch gaat de deur open.</p>
+        <p class="quote">‘Soms kom je thuis waar je niet heen ging.’</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="voorstellingen">
+      <h2 class="meta" id="voorstellingen">Voorstellingen</h2>
+      <div data-reveal>
+        <table aria-labelledby="voorstellingen">
+          <thead>
+            <tr>
+              <th scope="col">Dag</th>
+              <th scope="col">Datum</th>
+              <th scope="col">Aanvang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">woensdag</th>
+              <td class="datum"><time datetime="2026-12-23T19:30">23 december</time></td>
+              <td class="uur">19.30 uur</td>
+            </tr>
+            <tr>
+              <th scope="row">donderdag <small>kerstavond</small></th>
+              <td class="datum"><time datetime="2026-12-24T19:30">24 december</time></td>
+              <td class="uur">19.30 uur</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="after-table">De Deur, Den Bosch</p>
+        <p class="meta">Kaartverkoop volgt.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <div class="site-footer">
+      <p class="meta">On The Way · Ontwerpvoorbeeld</p>
+    </div>
+  </footer>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('js-anim')) return;
+
+    // Anything goes wrong: drop back to the plain, fully visible page.
+    function plain() {
+      root.classList.remove('js-anim');
+      try {
+        if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+        if (window.gsap) {
+          var all = '.star, .glow, [data-reveal]';
+          gsap.killTweensOf(all);
+          gsap.set(all, { clearProps: 'all' });
+        }
+      } catch (e) {}
+    }
+
+    if (!window.gsap || !window.ScrollTrigger) { plain(); return; }
+
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Once, on load: the light behind the door comes up, then the star.
+      gsap.fromTo('.glow', { opacity: 0 }, { opacity: 1, duration: 3.2, ease: 'power1.inOut', delay: .3 });
+      gsap.fromTo('.star', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 2, ease: 'power2.out', delay: 2 });
+
+      // The rest only fades in, once.
+      gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+        gsap.fromTo(el, { opacity: 0 }, {
+          opacity: 1, duration: 1.4, ease: 'power1.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+    } catch (e) {
+      plain();
+    }
+  })();
+  </script>
+</body>
+</html>

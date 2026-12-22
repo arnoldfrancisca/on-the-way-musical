@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Je bent aangemeld · On My Way Home</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/TimelessSerif-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Timeless Serif'; src: url('/fonts/TimelessSerif-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Timeless Sans'; src: url('/fonts/TimelessSans-SansRegular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Timeless Serif Fallback'; src: local('Georgia'); size-adjust: 103.1%; ascent-override: 93.2%; descent-override: 24.3%; line-gap-override: 0%; }
+    @font-face { font-family: 'Timeless Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust: 100.3%; ascent-override: 95.7%; descent-override: 24.9%; line-gap-override: 0%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 48px 24px; background: #000000; color: #ffffff; font: 400 16px/1.7 'Timeless Sans', 'Timeless Sans Fallback', system-ui, sans-serif; font-synthesis: none; text-align: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .star { display: block; width: 30px; height: 48px; margin: 0 auto 40px; color: #ffffff; }
+    h1 { margin: 0; font: 400 clamp(40px, 9vw, 64px)/1.1 'Timeless Serif', 'Timeless Serif Fallback', Georgia, serif; letter-spacing: -.025em; text-wrap: balance; }
+    p { margin: 24px auto 0; max-width: 380px; color: #c4c4c4; text-wrap: pretty; }
+    .nowrap { white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 40px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .4); color: #ffffff; font-size: 14px; line-height: 1; letter-spacing: .02em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+    @media (hover: hover) and (pointer: fine) { .btn:hover { border-color: #ffffff; background: #ffffff; color: #000000; } }
+    @media (prefers-reduced-motion: no-preference) { .btn { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .btn:active { transform: scale(.97); } }
+    @media (pointer: coarse) { .btn { min-height: 44px; } }
+    .btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="star" viewBox="0 0 24 38" fill="currentColor" aria-hidden="true"><path opacity=".72" d="M12 0Q12.7 11 13.6 16.3L16.6 14.2 14.7 17.4Q18 18.5 24 19 18 19.5 14.7 20.6L16.6 23.8 13.6 21.7Q12.7 27 12 38 11.3 27 10.4 21.7L7.4 23.8 9.3 20.6Q6 19.5 0 19 6 18.5 9.3 17.4L7.4 14.2 10.4 16.3Q11.3 11 12 0Z"/><path d="M12 0Q11.3 11 10.4 16.3L12 19ZM24 19Q18 18.5 14.7 17.4L12 19ZM12 38Q12.7 27 13.6 21.7L12 19ZM0 19Q6 19.5 9.3 20.6L12 19ZM16.6 14.2 13.6 16.3 12 19ZM16.6 23.8 14.7 20.6 12 19ZM7.4 23.8 10.4 21.7 12 19ZM7.4 14.2 9.3 17.4 12 19Z"/></svg>
+    <h1>Je bent aangemeld.</h1>
+    <p>23 en 24 december, aanvang 19.30 uur.<br>De Deur, <span class="nowrap">Van Veldekekade 358,</span> <span class="nowrap">’s-Hertogenbosch.</span></p>
+    <a class="btn" href="/">Terug naar On My Way Home</a>
+  </main>
+</body>
+</html>

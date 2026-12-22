@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="nl">
+<!-- otw-variant: v6 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On The Way · een kerstmusical · De Deur, Den Bosch</title>
+  <meta name="otw-variant" content="v6">
+  <meta name="description" content="On The Way, een kerstmusical. Woensdag 23 en donderdag 24 december, aanvang 19.30 uur. De Deur, Den Bosch.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 38'%3E%3Cpath d='M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z' fill='%23d3ba80'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --ink: #f4eee2;
+      --text: #c2bdb3;
+      --dim: #a39e94;
+      --gold: #d3ba80;
+      --road: #6e6146;
+      --serif: 'Bodoni Moda', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --rail: 48px;      /* width of the column the star and the road live in */
+      --star-top: 14vh;  /* where the star hangs in the viewport */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, p, ol { margin: 0; padding: 0; }
+    ol { list-style: none; }
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+
+    .meta {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* The journey: a narrow rail (star + road) next to the text. */
+    .journey,
+    .door,
+    .site-footer {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+    }
+
+    .rail {
+      position: relative;
+      padding-top: var(--star-top);
+    }
+    .star-wrap {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 38px;
+      margin: 0 auto;
+    }
+    .star {
+      position: relative;
+      display: block;
+      width: 24px;
+      height: 38px;
+      color: var(--gold);
+    }
+
+    /* The road: starts just beneath the star, ends just above the door. */
+    .track {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--star-top) + 38px + 14px);
+      bottom: 14px;
+      width: 1px;
+      margin-left: -.5px;
+    }
+    .draw, .line {
+      height: 100%;
+      transform-origin: 50% 0;
+    }
+    .line { background: var(--road); }
+
+    /* Hero */
+    .hero {
+      min-height: 88vh;
+      padding: var(--star-top) 0 12vh;
+    }
+    h1 {
+      margin-top: 18px;
+      font: 400 clamp(60px, 17vw, 164px)/.91 var(--serif);
+      letter-spacing: -.065em;
+    }
+    h1 span { display: block; }
+    h1 .the {
+      font-size: .25em;
+      font-style: italic;
+      line-height: 1.8;
+      letter-spacing: -.02em;
+    }
+    h1 em { font-weight: 400; }
+    .tagline { margin-top: 36px; }
+    .lead {
+      max-width: 15em;
+      margin-top: 14px;
+      font: italic 400 clamp(21px, 5.4vw, 28px)/1.4 var(--serif);
+    }
+
+    /* Three sentences along the road */
+    .beat {
+      max-width: 19em;
+      padding-bottom: 38vh; /* space below only, so the text top is the reveal point */
+      font: 400 clamp(22px, 5.6vw, 32px)/1.42 var(--serif);
+      color: var(--ink);
+    }
+    .beat:first-child { margin-top: 6vh; }
+    .beat:last-child { padding-bottom: 22vh; }
+
+    /* The door */
+    .door {
+      min-height: 56vh; /* keeps the end of the road reachable on any screen */
+      padding-bottom: 12vh;
+      align-content: start;
+    }
+    .doorway {
+      width: 24px;
+      height: 42px;
+      margin: 6px auto 0;
+      border: 1px solid var(--gold);
+      padding: 3px;
+    }
+    .doorway i {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+    }
+    h2 {
+      font: 400 clamp(34px, 8.4vw, 64px)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .when {
+      margin-top: 20px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .door .meta { margin-top: 18px; }
+
+    .site-footer { padding-bottom: 32px; }
+    .site-footer p { grid-column: 2; letter-spacing: .1em; }
+
+    @media (min-width: 760px) {
+      :root { --rail: 120px; }
+      .wrap { padding: 0 40px; }
+      .when { font-size: 19px; }
+    }
+
+    /* Motion states. Only applied when JS runs and motion is allowed. */
+    .js-anim .rail { padding-bottom: 64px; } /* the star stops short of the door */
+    .js-anim .star-wrap {
+      position: sticky;
+      top: var(--star-top);
+    }
+    /* Hides the road above the star, so the line is only ever drawn beneath it. */
+    .js-anim .star-wrap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      width: 9px;
+      height: calc(100vh + 60px);
+      margin-left: -4.5px;
+      background: var(--bg);
+    }
+    .js-anim .star,
+    .js-anim [data-in],
+    .js-anim .beat,
+    .js-anim .door-text,
+    .js-anim .doorway i { opacity: 0; }
+    .js-anim .draw { transform: scaleY(0); }
+  </style>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="journey">
+      <div class="rail" aria-hidden="true">
+        <div class="track"><div class="draw"><div class="line"></div></div></div>
+        <div class="star-wrap">
+          <svg class="star" viewBox="0 0 24 38" focusable="false">
+            <path d="M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="road">
+        <header class="hero">
+          <p class="meta" data-in>Een kerstmusical</p>
+          <h1 data-in><span>On</span><span class="the">the</span><span><em>Way</em></span></h1>
+          <p class="meta tagline" data-in>De ster is het enige licht</p>
+          <p class="lead" data-in>Je hoeft de weg niet te kennen.</p>
+        </header>
+
+        <ol class="beats">
+          <li class="beat">Het is 24 december. Sam wil naar huis, maar de laatste trein rijdt vanavond niet.</li>
+          <li class="beat">Sam gaat te voet, de nacht in. Boven de weg staat één ster.</li>
+          <li class="beat">Aan het einde van de weg staat een huis. Vol. Toch gaat de deur open.</li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="door" aria-labelledby="deur">
+      <div class="doorway" aria-hidden="true"><i></i></div>
+      <div class="door-text">
+        <h2 id="deur">De Deur, Den Bosch</h2>
+        <p class="when"><time datetime="2026-12-23T19:30">Woensdag 23</time> en <time datetime="2026-12-24T19:30">donderdag 24 december</time> (kerstavond) · 19.30 uur</p>
+        <p class="meta">Kaartverkoop volgt.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p class="meta">On The Way · Ontwerpvoorbeeld</p>
+  </footer>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('js-anim')) return;
+
+    // Anything goes wrong: drop back to the plain, fully visible page.
+    function plain() {
+      root.classList.remove('js-anim');
+      try {
+        if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+        if (window.gsap) {
+          var all = '.star-wrap, .star, [data-in], .beat, .door-text, .doorway i, .draw, .line';
+          gsap.killTweensOf(all);
+          gsap.set(all, { clearProps: 'all' });
+        }
+      } catch (e) {}
+    }
+
+    if (!window.gsap || !window.ScrollTrigger) { plain(); return; }
+
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // The tip of the road always sits at this height in the viewport.
+      var TIP = '64%';
+
+      // The star appears first, then the title, then the road sets off.
+      gsap.fromTo('.star', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 2.4, ease: 'power2.out' });
+      gsap.fromTo('.hero [data-in]', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power1.out', stagger: .3, delay: .9 });
+      gsap.fromTo('.draw', { scaleY: 0 }, { scaleY: 1, duration: 3, ease: 'power1.inOut', delay: 1.8 });
+
+      // Scrolling draws the road, linked 1:1 to the scroll position.
+      gsap.fromTo('.line', { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '.track', start: 'top ' + TIP, end: 'bottom ' + TIP, scrub: true }
+      });
+
+      // Meanwhile the star itself travels a little way down the screen.
+      gsap.to('.star-wrap', {
+        y: function () { return Math.min(window.innerHeight * .08, 48); },
+        ease: 'none',
+        scrollTrigger: { trigger: '.journey', start: 'top top', end: 'bottom ' + TIP, scrub: true, invalidateOnRefresh: true }
+      });
+
+      // Each sentence appears when the road reaches it.
+      gsap.utils.toArray('.beat').forEach(function (el) {
+        gsap.fromTo(el, { opacity: 0 }, {
+          opacity: 1, duration: 1.8, ease: 'power1.out',
+          scrollTrigger: { trigger: el, start: 'top ' + TIP, once: true }
+        });
+      });
+
+      // The door: the light goes on, then the place and the dates.
+      gsap.timeline({ scrollTrigger: { trigger: '.door', start: 'top 70%', once: true } })
+        .fromTo('.doorway i', { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power1.out' })
+        .fromTo('.door-text', { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'power1.out' }, .4);
+    } catch (e) {
+      plain();
+    }
+  })();
+  </script>
+</body>
+</html>

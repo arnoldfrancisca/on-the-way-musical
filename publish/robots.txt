@@ -1,0 +1,8 @@
+# On My Way Home. Alles mag gecrawld worden: oude versies en hulppagina's
+# krijgen een X-Robots-Tag: noindex via _headers, en die header ziet een
+# zoekmachine alleen als het pad niet geblokkeerd is. De hoofdpagina laadt
+# bovendien scripts uit /v12/js/.
+User-agent: *
+Allow: /
+
+Sitemap: https://onmywayhome.nl/sitemap.xml

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<!-- otw-variant: v8 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On The Way · een kerstmusical · De Deur, Den Bosch</title>
+  <meta name="otw-variant" content="v8">
+  <meta name="description" content="On The Way, een kerstmusical. Woensdag 23 en donderdag 24 december, aanvang 19.30 uur. De Deur, Den Bosch.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 38'%3E%3Cpath d='M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z' fill='%23d3ba80'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --ink: #f4eee2;
+      --text: #c2bdb3;
+      --dim: #a39e94;
+      --gold: #d3ba80;
+      --rule: #2b2925;
+      --serif: 'Bodoni Moda', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, p, ol { margin: 0; padding: 0; }
+    ol { list-style: none; }
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+
+    .meta {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* The poster: exactly one screen. */
+    .poster {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(20px, 4.5vh, 48px) 20px clamp(20px, 4vh, 40px);
+      text-align: center;
+    }
+
+    .top { align-self: start; }
+    .star {
+      display: block;
+      height: clamp(56px, 11vh, 76px);
+      width: auto;
+      aspect-ratio: 24 / 38;
+      margin: 0 auto clamp(14px, 3vh, 28px);
+      color: var(--gold);
+    }
+    h1 {
+      font: 400 clamp(34px, min(10vw, 8.5vh), 76px)/1 var(--serif);
+      letter-spacing: -.05em;
+    }
+    h1 i { letter-spacing: -.02em; }
+    .top .meta { margin-top: clamp(8px, 1.6vh, 16px); }
+
+    /* Two evenings, two numerals. */
+    .nights {
+      align-self: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(16px, 6vw, 96px);
+      width: 100%;
+      max-width: 900px;
+      padding: 2vh 0;
+    }
+    .nights li:first-child { text-align: right; }
+    .nights li:last-child { text-align: left; }
+    .nights time { display: inline-block; text-align: center; }
+    .num {
+      display: block;
+      font: 400 min(30vw, 34vh, 330px)/.84 var(--serif);
+      letter-spacing: -.05em;
+      color: var(--ink);
+    }
+    .nights .meta {
+      display: block;
+      margin-top: clamp(8px, 1.8vh, 18px);
+    }
+
+    .bottom { align-self: end; }
+    .when {
+      font: 400 clamp(22px, min(6.4vw, 4.6vh), 38px)/1.2 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .where {
+      margin-top: clamp(4px, 1vh, 10px);
+      font-size: clamp(15px, 2.4vh, 18px);
+      color: var(--text);
+    }
+
+    /* Below the fold: the story in three sentences. */
+    .story {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 72px 20px 88px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .story .meta { margin-bottom: 24px; }
+    .story p + p { margin-top: 12px; }
+    .story .line { color: var(--text); }
+    .story .quote {
+      margin-top: 40px;
+      font: italic 400 clamp(25px, 6.6vw, 31px)/1.35 var(--serif);
+      color: var(--ink);
+    }
+
+    .site-footer {
+      padding: 0 20px 32px;
+      text-align: center;
+    }
+    .site-footer .meta { letter-spacing: .1em; }
+
+    /* Motion states. Only applied when JS runs and motion is allowed. */
+    .js-anim .star,
+    .js-anim .nights li { opacity: 0; }
+  </style>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
+</head>
+<body>
+  <main>
+    <section class="poster" aria-labelledby="title">
+      <div class="top">
+        <svg class="star" viewBox="0 0 24 38" aria-hidden="true" focusable="false">
+          <path d="M12 0 14 16 24 19 14 21 12 38 10 21 0 19 10 16Z" fill="currentColor"/>
+        </svg>
+        <h1 id="title">On <i>the</i> Way</h1>
+        <p class="meta">Een kerstmusical</p>
+      </div>
+
+      <ol class="nights" aria-label="Voorstellingen">
+        <li>
+          <time datetime="2026-12-23T19:30"><span class="num">23</span><span class="meta">woensdag</span></time>
+        </li>
+        <li>
+          <time datetime="2026-12-24T19:30"><span class="num">24</span><span class="meta">donderdag</span></time>
+        </li>
+      </ol>
+
+      <div class="bottom">
+        <p class="when">december · 19.30 uur</p>
+        <p class="where">De Deur, Den Bosch</p>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="verhaal">
+      <h2 class="meta" id="verhaal">De ster is het enige licht</h2>
+      <p class="line">Het is 24 december. Sam wil naar huis, maar de laatste trein rijdt vanavond niet.</p>
+      <p class="line">Sam gaat te voet, de nacht in. Boven de weg staat één ster.</p>
+      <p class="line">Aan het einde van de weg staat een huis. Vol. Toch gaat de deur open.</p>
+      <p class="quote">‘Soms kom je thuis waar je niet heen ging.’</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="meta">Ontwerpvoorbeeld · kaartverkoop volgt</p>
+  </footer>
+
+  <script src="js/gsap.min.js"></script>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('js-anim')) return;
+
+    // Anything goes wrong: drop back to the plain, fully visible page.
+    function plain() {
+      root.classList.remove('js-anim');
+      try {
+        if (window.gsap) {
+          var all = '.star, .nights li';
+          gsap.killTweensOf(all);
+          gsap.set(all, { clearProps: 'all' });
+        }
+      } catch (e) {}
+    }
+
+    if (!window.gsap) { plain(); return; }
+
+    try {
+      // The star rises a little and settles. Then the first evening, then the second.
+      gsap.fromTo('.star', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 2.6, ease: 'power2.out', delay: .2 });
+      gsap.fromTo('.nights li', { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'power1.out', stagger: .9, delay: 1.4 });
+    } catch (e) {
+      plain();
+    }
+  })();
+  </script>
+</body>
+</html>

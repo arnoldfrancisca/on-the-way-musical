@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="nl">
+<!-- otw-variant: v10 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="otw-variant" content="v10">
+  <title>On My Way Home · een kerstmusical · De Deur, Den Bosch</title>
+  <meta name="description" content="On My Way Home, een kerstmusical in De Deur, Den Bosch. Woensdag 23 en donderdag 24 december, aanvang 19.30 uur. Meld je aan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 0 38 38' fill='%23ffffff'%3E%3Cpath opacity='.72' d='M12 0Q12.7 11 13.6 16.3L16.6 14.2 14.7 17.4Q18 18.5 24 19 18 19.5 14.7 20.6L16.6 23.8 13.6 21.7Q12.7 27 12 38 11.3 27 10.4 21.7L7.4 23.8 9.3 20.6Q6 19.5 0 19 6 18.5 9.3 17.4L7.4 14.2 10.4 16.3Q11.3 11 12 0Z'/%3E%3Cpath d='M12 0Q11.3 11 10.4 16.3L12 19ZM24 19Q18 18.5 14.7 17.4L12 19ZM12 38Q12.7 27 13.6 21.7L12 19ZM0 19Q6 19.5 9.3 20.6L12 19ZM16.6 14.2 13.6 16.3 12 19ZM16.6 23.8 14.7 20.6 12 19ZM7.4 23.8 10.4 21.7 12 19ZM7.4 14.2 9.3 17.4 12 19Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --ink: #ffffff;
+      --text: #c4c4c4;
+      --dim: #9a9a9a;
+      --gold: #ffffff;
+      --rule: #2a2a2a;
+      --field: #3d3d3d;
+      --error: #ffffff;
+      --serif: 'Bodoni Moda', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --meta: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.75 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    fieldset { border: 0; min-width: 0; }
+    a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--gold); }
+    a:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+
+    [id] { scroll-margin-top: 24px; }
+
+    /* Central Icons, round outlined, stroke 1 */
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      vertical-align: -3px;
+    }
+
+    /* Small uppercase metadata line used for overlines and labels. */
+    .meta {
+      font-size: var(--meta);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 40px;
+    }
+    .site-header a { text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 80px 24px 140px;
+      text-align: center;
+    }
+    .star {
+      display: block;
+      width: 30px;
+      height: 48px;
+      margin: 0 auto 44px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 0 rgba(255,255,255,0));
+    }
+    h1 {
+      font: 400 clamp(88px, 14vw, 180px)/.91 var(--serif);
+      letter-spacing: -.065em;
+    }
+    h1 span { display: block; }
+    h1 .small {
+      font-size: .25em;
+      font-style: italic;
+      line-height: 1.8;
+      letter-spacing: -.02em;
+    }
+    h1 em { font-weight: 400; }
+    .hero .tagline { margin-top: 40px; }
+    .premise {
+      max-width: 440px;
+      margin: 16px auto 0;
+      font: 400 22px/1.5 var(--serif);
+    }
+    .hero .when { margin-top: 24px; }
+
+    /* Shared section rhythm */
+    .section {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 96px 24px 120px;
+      text-align: center;
+    }
+    h2 {
+      margin: 20px 0 32px;
+      font: 400 48px/1.12 var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    /* Story */
+    .story {
+      max-width: 420px;
+      margin: 0 auto;
+      color: var(--text);
+    }
+    .story p + p { margin-top: 20px; }
+    .quote {
+      max-width: 400px;
+      margin: 64px auto 0;
+      font: italic 400 31px/1.35 var(--serif);
+    }
+
+    /* Shared ruled list for scenes and dates */
+    .rows {
+      max-width: 460px;
+      margin: 36px auto 0;
+      text-align: left;
+      border-top: 1px solid var(--rule);
+    }
+    .rows > * { border-bottom: 1px solid var(--rule); }
+
+    /* Scenes */
+    .scenes { margin-top: 72px; }
+    .scene {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 20px 0;
+    }
+    .num { font: 400 38px/1 var(--serif); }
+    .scene h3 {
+      font: 400 24px/1.25 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .scene p { margin-top: 4px; color: var(--text); font-size: 15px; line-height: 1.6; }
+
+    /* Dates */
+    .date {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .day { font: 400 38px/1 var(--serif); }
+    .date .info { color: var(--text); font-size: 15px; line-height: 1.4; }
+    .date .info .meta { display: block; margin-top: 2px; }
+    .date a { font-size: 14px; white-space: nowrap; }
+    .place {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 28px;
+      margin-top: 28px;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .place .icon { margin-right: 8px; color: var(--gold); }
+
+    /* Sign-up form */
+    .form {
+      max-width: 460px;
+      margin: 36px auto 0;
+      text-align: left;
+    }
+    .field + .field, .field + fieldset, fieldset + .field { margin-top: 28px; }
+    .field label, legend { display: block; margin-bottom: 8px; }
+    .field label span, legend span { letter-spacing: .08em; text-transform: none; }
+    .field input {
+      display: block;
+      width: 100%;
+      padding: 12px 0;
+      border: 0;
+      border-bottom: 1px solid var(--field);
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font: 400 18px/1.4 var(--sans);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input::placeholder { color: #6f6f6f; }
+    .field input:focus-visible { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+    .field input[aria-invalid="true"] { border-bottom-color: var(--error); }
+    .field.narrow input { max-width: 120px; }
+    .hint { margin-top: 8px; color: var(--dim); font-size: 14px; line-height: 1.5; }
+    .err { margin-top: 8px; color: var(--error); font-size: 14px; line-height: 1.5; }
+    .err:empty { display: none; }
+
+    .evenings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .evening { position: relative; display: block; cursor: pointer; }
+    .evening input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .evening .box {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 14px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--field);
+      transition: border-color .2s, background-color .2s;
+    }
+    .evening .day { grid-row: span 2; }
+    .evening .box span { color: var(--text); font-size: 15px; line-height: 1.4; }
+    .evening .box .meta { color: var(--dim); }
+    .evening:hover .box { border-color: var(--dim); }
+    .evening input:checked + .box { border-color: var(--gold); background: #141414; }
+    .evening input:checked + .box .day { color: var(--gold); }
+    .evening input:focus-visible + .box { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+    /* Honeypot: buiten beeld, niet voor mensen */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 40px;
+      padding: 16px 28px;
+      border: 1px solid var(--gold);
+      border-radius: 0;
+      background: var(--gold);
+      color: #000000;
+      font: 500 15px/1 var(--sans);
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background-color .2s, color .2s;
+    }
+    .submit .icon { vertical-align: 0; }
+    .submit:hover { background: none; color: var(--gold); }
+    .submit:focus-visible { outline: 1px solid var(--gold); outline-offset: 5px; }
+    .submit[disabled] { opacity: .55; cursor: default; }
+    .privacy { margin-top: 20px; color: var(--dim); font-size: 14px; line-height: 1.6; }
+
+    .status {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 24px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .status[hidden] { display: none; }
+    .status .icon { margin-top: 4px; }
+    .status.is-error { color: var(--error); }
+
+    .done { max-width: 420px; margin: 36px auto 0; }
+    .done[hidden] { display: none; }
+    .done .icon { width: 28px; height: 28px; color: var(--gold); }
+    .done p { margin-top: 16px; color: var(--text); }
+    .done p:first-of-type { font: 400 26px/1.35 var(--serif); color: var(--ink); }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      padding: 28px 40px 32px;
+      border-top: 1px solid #202020;
+    }
+    .site-footer p { letter-spacing: .08em; }
+    .site-footer a { text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .site-header { padding: 20px; }
+      .hero { padding: 64px 20px 88px; }
+      h1 { font-size: clamp(72px, 24vw, 104px); }
+      .premise { max-width: 300px; font-size: 20px; }
+      .section { padding: 64px 20px 88px; }
+      h2 { font-size: 38px; }
+      .quote { font-size: 27px; }
+      .scene, .date { grid-template-columns: 48px 1fr; gap: 12px; }
+      .date { grid-template-columns: 48px 1fr auto; }
+      .num, .day { font-size: 32px; }
+      .site-footer { padding: 24px 20px 28px; }
+    }
+    @media (max-width: 380px) {
+      .evenings { grid-template-columns: 1fr; }
+    }
+    .js-anim [data-reveal] { opacity: 0; }
+  </style>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <span class="meta">Een kerstmusical · De Deur, Den Bosch</span>
+    <a class="meta" href="#aanmelden">Aanmelden <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.5 14L12 20.5M12 20.5L5.5 14M12 20.5V3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <svg class="star" viewBox="0 0 24 38" fill="currentColor" role="img" aria-label="Eén ster">
+        <path opacity=".72" d="M12 0Q12.7 11 13.6 16.3L16.6 14.2 14.7 17.4Q18 18.5 24 19 18 19.5 14.7 20.6L16.6 23.8 13.6 21.7Q12.7 27 12 38 11.3 27 10.4 21.7L7.4 23.8 9.3 20.6Q6 19.5 0 19 6 18.5 9.3 17.4L7.4 14.2 10.4 16.3Q11.3 11 12 0Z"/><path d="M12 0Q11.3 11 10.4 16.3L12 19ZM24 19Q18 18.5 14.7 17.4L12 19ZM12 38Q12.7 27 13.6 21.7L12 19ZM0 19Q6 19.5 9.3 20.6L12 19ZM16.6 14.2 13.6 16.3 12 19ZM16.6 23.8 14.7 20.6 12 19ZM7.4 23.8 10.4 21.7 12 19ZM7.4 14.2 9.3 17.4 12 19Z"/>
+      </svg>
+      <h1 id="title" data-reveal><span>On</span><span class="small">my way</span><span><em>Home</em></span></h1>
+      <p class="meta tagline" data-reveal>Mijn reis naar huis</p>
+      <p class="premise" data-reveal>Christian zoekt een plek<br>waar hij thuishoort.</p>
+      <p class="meta when" data-reveal>23 en 24 december · 19.30 uur</p>
+    </section>
+
+    <section class="section" id="verhaal" aria-labelledby="verhaal-titel">
+      <p class="meta">Het verhaal</p>
+      <h2 data-reveal id="verhaal-titel">Daar is de weg.</h2>
+      <div class="story" data-reveal>
+        <p>Christian draagt een grote last met zich mee. Daarin zit alles waar hij spijt van heeft. Hij staat midden tussen de mensen en voelt zich toch alleen.</p>
+        <p>Onderweg komt hij iemand tegen die hem de weg wijst om van zijn last af te komen: een smalle poort van licht. ‘Begin maar met lopen.’</p>
+        <p>Hij probeert vooruit te komen, maar valt steeds terug, omdat hij het op eigen kracht probeert. Een reisgenoot die al langer op de weg is, bemoedigt hem om te blijven geloven in waar hij naartoe gaat. En er lokt een wereld van succes, status en erbij horen.</p>
+        <p>Hij wil zijn last zelf kwijt, op eigen kracht. Maar het lukt hem steeds niet. Aan het einde van de weg ontdekt hij waar hij thuishoort.</p>
+      </div>
+      <p class="quote" data-reveal>‘Je schuld is van jou. Maar dat betekent niet dat je het zelf moet dragen.’</p>
+
+      <ol class="rows scenes" data-reveal aria-label="De drie scènes">
+        <li class="scene">
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <h3>De grote last</h3>
+            <p>Iedereen is vrolijk. Christian probeert zich te mengen, maar hij past er niet tussen. Vanbinnen is hij niet blij.</p>
+          </div>
+        </li>
+        <li class="scene">
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <h3>Onderweg</h3>
+            <p>Hij zakt steeds weg. Een reisgenoot, en een verleider die zegt dat je niet hoeft te kiezen.</p>
+          </div>
+        </li>
+        <li class="scene">
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <h3>Thuis</h3>
+            <p>Stilte. Een licht komt op. Bethlehem, en een kruis.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="meta" style="margin-top:24px">Toneel en dans in drie scènes</p>
+    </section>
+
+    <section class="section" id="speeldata" aria-labelledby="speeldata-titel">
+      <p class="meta">Speeldata</p>
+      <h2 data-reveal id="speeldata-titel">Twee avonden.</h2>
+      <ul class="rows dates" data-reveal>
+        <li class="date">
+          <time class="day" datetime="2026-12-23T19:30">23</time>
+          <span class="info">December · 19.30 uur<span class="meta">Woensdag</span></span>
+          <a href="#aanmelden" data-avond="23">Aanmelden <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.5 14L12 20.5M12 20.5L5.5 14M12 20.5V3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="date">
+          <time class="day" datetime="2026-12-24T19:30">24</time>
+          <span class="info">December · 19.30 uur<span class="meta">Donderdag · kerstavond</span></span>
+          <a href="#aanmelden" data-avond="24">Aanmelden <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.5 14L12 20.5M12 20.5L5.5 14M12 20.5V3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+      </ul>
+      <p class="place">
+        <span><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.4978 10C14.4978 11.3807 13.3785 12.5 11.9978 12.5C10.6171 12.5 9.4978 11.3807 9.4978 10C9.4978 8.61929 10.6171 7.5 11.9978 7.5C13.3785 7.5 14.4978 8.61929 14.4978 10Z" stroke="currentColor" stroke-linejoin="round"/><path d="M19.5 10C19.5 16.1919 12 21.5 12 21.5C12 21.5 4.5 16.1919 4.5 10C4.5 5.75 7.85786 2.5 12 2.5C16.1421 2.5 19.5 5.75 19.5 10Z" stroke="currentColor" stroke-linejoin="round"/></svg>De Deur, Den Bosch</span>
+        <span><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.5 7.5C12.5 7.22386 12.2761 7 12 7C11.7239 7 11.5 7.22386 11.5 7.5H12.5ZM12 12H11.5C11.5 12.1326 11.5527 12.2598 11.6464 12.3536L12 12ZM11.5 7.5V12H12.5V7.5H11.5ZM11.6464 12.3536L14.6464 15.3536L15.3536 14.6464L12.3536 11.6464L11.6464 12.3536ZM21 12C21 16.9706 16.9706 21 12 21V22C17.5228 22 22 17.5228 22 12H21ZM12 21C7.02944 21 3 16.9706 3 12H2C2 17.5228 6.47715 22 12 22V21ZM3 12C3 7.02944 7.02944 3 12 3V2C6.47715 2 2 6.47715 2 12H3ZM12 3C16.9706 3 21 7.02944 21 12H22C22 6.47715 17.5228 2 12 2V3Z" fill="currentColor"/></svg>Aanvang 19.30 uur</span>
+      </p>
+    </section>
+
+    <section class="section" id="aanmelden" aria-labelledby="aanmelden-titel">
+      <p class="meta">Aanmelden</p>
+      <h2 data-reveal id="aanmelden-titel">Er is een plek<br>voor jou.</h2>
+
+      <form class="form" id="form" action="/api/aanmelden" method="post" data-reveal novalidate>
+        <div class="field">
+          <label class="meta" for="naam">Naam</label>
+          <input id="naam" name="naam" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="naam-err">
+          <p class="err" id="naam-err" role="alert"></p>
+        </div>
+
+        <fieldset aria-describedby="avond-err">
+          <legend class="meta">Welke avond</legend>
+          <div class="evenings">
+            <label class="evening">
+              <input type="radio" name="avond" value="23" required>
+              <span class="box"><span class="day">23</span><span>december</span><span class="meta">Woensdag</span></span>
+            </label>
+            <label class="evening">
+              <input type="radio" name="avond" value="24" required>
+              <span class="box"><span class="day">24</span><span>december</span><span class="meta">Donderdag</span></span>
+            </label>
+          </div>
+          <p class="err" id="avond-err" role="alert"></p>
+        </fieldset>
+
+        <div class="field narrow">
+          <label class="meta" for="aantal">Aantal personen</label>
+          <input id="aantal" name="aantal" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required aria-describedby="aantal-hint aantal-err">
+          <p class="hint" id="aantal-hint">Jezelf meegeteld, maximaal 10.</p>
+          <p class="err" id="aantal-err" role="alert"></p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="vraag2">Laat dit veld leeg</label>
+          <input id="vraag2" name="vraag2" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="submit" type="submit">Aanmelden <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.5L20.5 12L14 18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12H3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <p class="status is-error" id="status" role="alert" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor"/><path d="M12 6.5V13.5" stroke="currentColor" stroke-linecap="round"/><circle cx="12.0002" cy="16.8" r="0.8" fill="currentColor"/></svg>
+          <span id="status-text"></span>
+        </p>
+
+        <p class="privacy">We vragen alleen je naam, de avond en het aantal personen, zodat we weten hoeveel mensen er komen.</p>
+      </form>
+
+      <div class="done" id="done" role="status" tabindex="-1" hidden>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5L10 19.25L19.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>Je bent aangemeld<span id="done-avond"></span>.</p>
+        <p>De Deur, Den Bosch · aanvang 19.30 uur.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="meta">On My Way Home · 23 en 24 december · De Deur, Den Bosch</p>
+    <a class="meta" href="#top">Naar boven <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5V20.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10L12 3.5L18.5 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </footer>
+  <script src="/v10/js/gsap.min.js"></script>
+  <script src="/v10/js/ScrollTrigger.min.js"></script>
+  <script>
+  // Aanmeldformulier: werkt ook zonder JavaScript (gewone POST), met JavaScript blijft de bezoeker op de pagina.
+  (function(){
+    var form=document.getElementById('form');
+    if(!form||!window.fetch||!window.FormData)return;
+    var status=document.getElementById('status'),statusText=document.getElementById('status-text');
+    var done=document.getElementById('done'),button=form.querySelector('.submit');
+    var AVOND={'23':'woensdag 23 december','24':'donderdag 24 december'};
+
+    // "Aanmelden" bij een speeldatum kiest die avond alvast.
+    document.querySelectorAll('a[data-avond]').forEach(function(a){
+      a.addEventListener('click',function(){
+        var r=form.querySelector('input[name="avond"][value="'+a.getAttribute('data-avond')+'"]');
+        if(r)r.checked=true;
+      });
+    });
+
+    function setErr(id,msg){
+      var el=document.getElementById(id+'-err');
+      if(el)el.textContent=msg||'';
+      var input=document.getElementById(id);
+      if(input){if(msg)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');}
+    }
+    function validate(){
+      var first=null;
+      var naam=form.naam.value.trim(),aantal=form.aantal.value.trim();
+      var avond=form.querySelector('input[name="avond"]:checked');
+      var e;
+      e=(naam.length<2)?'Vul je naam in.':'';setErr('naam',e);if(e&&!first)first=form.naam;
+      e=avond?'':'Kies een avond.';setErr('avond',e);if(e&&!first)first=form.querySelector('input[name="avond"]');
+      e=(/^\d{1,2}$/.test(aantal)&&+aantal>=1&&+aantal<=10)?'':'Vul een getal van 1 tot 10 in.';setErr('aantal',e);if(e&&!first)first=form.aantal;
+      if(first)first.focus();
+      return !first;
+    }
+    function showError(msg){statusText.textContent=msg;status.hidden=false;}
+
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      status.hidden=true;
+      if(!validate())return;
+      button.disabled=true;
+      fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form)),headers:{'Accept':'application/json'}})
+        .then(function(res){return res.json().then(function(data){return {res:res,data:data};});})
+        .then(function(r){
+          if(!r.res.ok||!r.data.ok){showError(r.data.error||'Aanmelden lukte niet. Probeer het opnieuw.');button.disabled=false;return;}
+          var avond=form.querySelector('input[name="avond"]:checked');
+          document.getElementById('done-avond').textContent=avond&&AVOND[avond.value]?' voor '+AVOND[avond.value]:'';
+          form.hidden=true;done.hidden=false;done.focus();
+        })
+        .catch(function(){showError('Aanmelden lukte niet. Controleer je verbinding en probeer het opnieuw.');button.disabled=false;});
+    });
+  })();
+  </script>
+  <script>
+  (function(){
+    var root=document.documentElement;
+    if(!root.classList.contains('js-anim')||!window.gsap||!window.ScrollTrigger){root.classList.remove('js-anim');return;}
+    gsap.registerPlugin(ScrollTrigger);
+    var star=document.querySelector('.star');
+    // star glows up from the dark, then breathes very slowly
+    gsap.fromTo(star,{opacity:0,scale:.6,filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'},
+      {opacity:1,scale:1,filter:'drop-shadow(0 0 14px rgba(255,255,255,.55))',duration:2.2,ease:'power2.out'});
+    gsap.to(star,{filter:'drop-shadow(0 0 6px rgba(255,255,255,.3))',duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
+    // hero text arrives after the star
+    gsap.to('.hero [data-reveal]',{opacity:1,y:0,duration:1.4,ease:'power2.out',stagger:.25,delay:.9,startAt:{y:16}});
+    // the rest comes in calmly on scroll
+    gsap.utils.toArray('main .section [data-reveal]').forEach(function(el){
+      gsap.fromTo(el,{opacity:0,y:20},{opacity:1,y:0,duration:1.1,ease:'power2.out',
+        scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+    });
+  })();
+  </script>
+</body>
+</html>

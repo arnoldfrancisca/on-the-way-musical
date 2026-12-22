@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On The Way · Een musical (ontwerpconcept)</title>
+<meta name="description" content="Ontwerpconcept voor de pagina van de musical On The Way. Alle tekst en gegevens op deze pagina zijn voorbeelden.">
+<meta name="theme-color" content="#efe9e0">
+<link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<p class="concept" role="note">
+  <span>Ontwerpconcept · voorbeeldtekst en voorbeeldgegevens</span>
+  <a href="../">Alle ontwerpen</a>
+</p>
+
+<header class="hero">
+  <h1 class="hero__title">On The Way</h1>
+  <p class="hero__sub">Een musical</p>
+  <picture>
+    <source type="image/webp"
+      srcset="assets/img/onderweg-480.webp 480w, assets/img/onderweg-768.webp 768w, assets/img/onderweg-1024.webp 1024w"
+      sizes="(min-width: 640px) 600px, 100vw">
+    <img class="hero__img"
+      src="assets/img/onderweg-768.jpg"
+      srcset="assets/img/onderweg-480.jpg 480w, assets/img/onderweg-768.jpg 768w, assets/img/onderweg-1024.jpg 1024w"
+      sizes="(min-width: 640px) 600px, 100vw"
+      width="1024" height="1280"
+      fetchpriority="high" loading="eager" decoding="async"
+      alt="Iemand met een rode rugzak loopt over een rotsig pad de heuvel op, naar een kruis in het licht van de ondergaande zon.">
+  </picture>
+</header>
+
+<main id="inhoud">
+  <section class="story" aria-labelledby="verhaal">
+    <h2 id="verhaal">Het verhaal</h2>
+    <p>Een jonge man pakt zijn rugzak in en gaat op weg naar de heuvel met het kruis. Onderweg ontmoet hij mensen die hem helpen, tegenhouden en aan het denken zetten. Wat neem je mee als je echt op weg gaat, en wat laat je achter? Een nieuwe musical over onderweg zijn, twijfel en hoop. <span class="vb">voorbeeldtekst</span></p>
+    <button class="btn" type="button" data-open-reservation>Plaats reserveren</button>
+    <p class="note">Reserveren is niet verplicht. <span class="vb">voorbeeld</span></p>
+  </section>
+
+  <section class="info" aria-labelledby="informatie">
+    <div class="info__inner">
+      <h2 id="informatie">Algemene informatie</h2>
+      <p class="info__note">Voorbeeldgegevens. De echte datum, tijd, plaats en prijs volgen nog.</p>
+      <dl>
+        <div><dt>Wanneer?</dt><dd>Vrijdag 11 en zaterdag 12 juni 2027</dd></div>
+        <div><dt>Hoe laat?</dt><dd><span class="num">19.30</span> uur, zaal open om <span class="num">19.00</span> uur</dd></div>
+        <div><dt>Waar?</dt><dd>Theaterzaal, Voorbeeldstraat 1, Plaatsnaam</dd></div>
+        <div><dt>Voor wie?</dt><dd>Iedereen vanaf 8 jaar</dd></div>
+        <div><dt>Wat kost het?</dt><dd>Gratis, met een vrijwillige bijdrage na afloop</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" aria-labelledby="organisatie">
+  <h2 id="organisatie">Wie zijn wij?</h2>
+  <p>On The Way is een voorstelling van [naam organisatie], waarin spelers, zangers en muzikanten samen een nieuwe musical maken. Vragen over de voorstelling? Neem gerust contact op. <span class="vb">voorbeeldtekst</span></p>
+  <address>
+    [Naam organisatie]<br>
+    Voorbeeldstraat 1, 1234 AB Plaatsnaam<br>
+    info@example.org
+    <span class="vb">voorbeeldgegevens</span>
+  </address>
+  <p class="footer__meta"><a href="#top">Naar boven</a></p>
+</footer>
+
+<dialog class="dialog" id="reserveren" aria-labelledby="reserveren-titel" aria-describedby="reserveren-demo">
+  <form method="dialog">
+    <h2 id="reserveren-titel">Plaats reserveren</h2>
+    <p class="dialog__demo" id="reserveren-demo">Dit is een demonstratie. Er wordt niets gereserveerd of verstuurd.</p>
+    <fieldset>
+      <legend>Voorstelling <span class="vb">voorbeeld</span></legend>
+      <label><input type="radio" name="voorstelling" value="vrijdag 11 juni" checked> <span>Vrijdag 11 juni, <span class="num">19.30</span> uur</span></label>
+      <label><input type="radio" name="voorstelling" value="zaterdag 12 juni"> <span>Zaterdag 12 juni, <span class="num">19.30</span> uur</span></label>
+    </fieldset>
+    <label class="field" for="aantal">Aantal plaatsen</label>
+    <select id="aantal" name="aantal">
+      <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+    </select>
+    <p class="dialog__status" role="status"></p>
+    <div class="dialog__actions">
+      <button class="btn" type="button" data-confirm>Bevestigen (demo)</button>
+      <button class="link" type="submit" value="sluiten">Sluiten</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

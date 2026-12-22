@@ -1,0 +1,46 @@
+# Cloudflare Pages: headers voor statische bestanden.
+# Let op: geldt NIET voor antwoorden van Pages Functions (/api/*); die zetten hun eigen headers.
+
+# Oude ontwerpversies, conceptkiezer, beheerpagina en bedanktpagina buiten de zoekresultaten.
+/v1/*
+  X-Robots-Tag: noindex
+/v2/*
+  X-Robots-Tag: noindex
+/v3/*
+  X-Robots-Tag: noindex
+/v4/*
+  X-Robots-Tag: noindex
+/v5/*
+  X-Robots-Tag: noindex
+/v6/*
+  X-Robots-Tag: noindex
+/v7/*
+  X-Robots-Tag: noindex
+/v8/*
+  X-Robots-Tag: noindex
+/v9/*
+  X-Robots-Tag: noindex
+/v10/*
+  X-Robots-Tag: noindex
+/v11/*
+  X-Robots-Tag: noindex
+/v12/*
+  X-Robots-Tag: noindex
+/v13/*
+  X-Robots-Tag: noindex
+/v14/*
+  X-Robots-Tag: noindex
+/v15/*
+  X-Robots-Tag: noindex
+/concepten/*
+  X-Robots-Tag: noindex
+/lijst/*
+  X-Robots-Tag: noindex, nofollow
+/bedankt/*
+  X-Robots-Tag: noindex
+
+# Het pages.dev-adres (en preview-adressen) niet indexeren: onmywayhome.nl is de hoofd-URL.
+https://on-the-way-musical.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.on-the-way-musical.pages.dev/*
+  X-Robots-Tag: noindex

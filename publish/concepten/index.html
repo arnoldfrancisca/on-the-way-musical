@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On The Way — kies een ontwerpconcept</title>
-<meta name="description" content="Drie ontwerpconcepten voor de musical On The Way. Alle tekst en gegevens zijn voorbeelden.">
+<meta name="description" content="Vier ontwerpconcepten voor de musical On The Way. Alle tekst en gegevens zijn voorbeelden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&family=Anton&family=DM+Serif+Display:ital@1&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Gochi+Hand&display=swap" rel="stylesheet">
@@ -60,6 +60,13 @@
   .c3 .card__n { color: #5d6e50; }
   .c3 .hand { font: 400 1.5rem/1 "Gochi Hand", cursive; color: #c4572f; display: block; margin-bottom: 4px; }
 
+  .v4 { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; align-items: center; margin: 0 clamp(20px, 5vw, 72px) 28px; padding: 20px; border-radius: 6px; background: #f8f5f0; color: #22201d; text-decoration: none; }
+  .v4 img { width: 100%; height: auto; display: block; }
+  .v4__tag { margin: 0; font: 700 .75rem/1 "Hanken Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9a3a2b; }
+  .v4 h2 { margin: 8px 0; font: 700 2rem/1.1 "Hanken Grotesk", sans-serif; }
+  .v4 p { margin: 0 0 12px; max-width: 52ch; }
+  .v4:focus-visible { outline-color: #f8f5f0; }
+  @media (max-width: 600px) { .v4 { grid-template-columns: 1fr; } }
   footer { padding: 0 clamp(20px, 5vw, 72px) 40px; font-size: .82rem; color: rgba(244, 234, 211, .55); }
   @media (max-width: 1000px) { .concepts { grid-template-columns: 1fr; } .card { min-height: 560px; } }
   @media (max-width: 600px) { .banner { font-size: .6rem; letter-spacing: .03em; } .c1 h2 { font-size: 3.4rem; } .c2 h2 { font-size: 3.6rem; } .c3 h2 { font-size: 3rem; } .c2 img { height: 300px; } .c3 img { height: 260px; } }
@@ -69,15 +76,24 @@
 <body>
 <p class="banner" role="note">Ontwerpconcept · alle tekst en gegevens zijn voorbeelden</p>
 <header>
-  <h1>On The Way<br><em>drie richtingen</em></h1>
-  <p>Drie ontwerpconcepten voor de detailpagina van de musical On The Way. Elk concept heeft dezelfde voorbeeldinhoud (verhaal, tickets, informatie, cast, galerij, organisatie en contact), maar een eigen beeldtaal rond dezelfde foto: de rugzak bij het kruis. Kies een concept om het te bekijken.</p>
+  <h1>On The Way<br><em>vier richtingen</em></h1>
+  <p>Ontwerpconcepten voor de detailpagina van de musical On The Way, rond dezelfde foto: de rugzak bij het kruis. Nieuw is v4, een rustige theaterpagina. De eerdere concepten v1 tot en met v3 staan eronder.</p>
 </header>
 <main>
+  <a class="v4" href="/v4/">
+    <img src="/v4/assets/img/onderweg-480.jpg" width="480" height="600" alt="" decoding="async">
+    <div>
+      <p class="v4__tag">Nieuw · rustig theaterontwerp</p>
+      <h2>v4 · On The Way, een musical</h2>
+      <p>Eenvoudige pagina op basis van een echte theaterdetailpagina: titel en foto, het verhaal, informatie, een demo voor reserveren en contact.</p>
+      <span class="card__go">Bekijk v4</span>
+    </div>
+  </a>
   <ul class="concepts">
-    <li><a class="card c1" href="v1/">
+    <li><a class="card c1" href="/v1/">
       <picture>
-        <source type="image/webp" srcset="v1/assets/img/full-640.webp 640w, v1/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 30vw, 100vw">
-        <img src="v1/assets/img/full-640.jpg" srcset="v1/assets/img/full-640.jpg 640w, v1/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 30vw, 100vw" width="640" height="960" alt="" decoding="async">
+        <source type="image/webp" srcset="/v1/assets/img/full-640.webp 640w, /v1/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 30vw, 100vw">
+        <img src="/v1/assets/img/full-640.jpg" srcset="/v1/assets/img/full-640.jpg 640w, /v1/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 30vw, 100vw" width="640" height="960" alt="" decoding="async">
       </picture>
       <div class="card__body">
         <p class="card__n">Concept 1</p>
@@ -88,10 +104,10 @@
         <span class="card__url">/v1/</span>
       </div>
     </a></li>
-    <li><a class="card c2" href="v2/">
+    <li><a class="card c2" href="/v2/">
       <picture>
-        <source type="image/webp" srcset="v2/assets/img/full-640.webp 640w, v2/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 30vw, 100vw">
-        <img src="v2/assets/img/full-640.jpg" srcset="v2/assets/img/full-640.jpg 640w, v2/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 30vw, 100vw" width="640" height="960" alt="" decoding="async">
+        <source type="image/webp" srcset="/v2/assets/img/full-640.webp 640w, /v2/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 30vw, 100vw">
+        <img src="/v2/assets/img/full-640.jpg" srcset="/v2/assets/img/full-640.jpg 640w, /v2/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 30vw, 100vw" width="640" height="960" alt="" decoding="async">
       </picture>
       <div class="card__body">
         <p class="card__n">Concept 2</p>
@@ -102,10 +118,10 @@
         <span class="card__url">/v2/</span>
       </div>
     </a></li>
-    <li><a class="card c3" href="v3/">
+    <li><a class="card c3" href="/v3/">
       <picture>
-        <source type="image/webp" srcset="v3/assets/img/full-640.webp 640w, v3/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 28vw, 90vw">
-        <img src="v3/assets/img/full-640.jpg" srcset="v3/assets/img/full-640.jpg 640w, v3/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 28vw, 90vw" width="640" height="960" alt="" decoding="async">
+        <source type="image/webp" srcset="/v3/assets/img/full-640.webp 640w, /v3/assets/img/full-1024.webp 1024w" sizes="(min-width: 1000px) 28vw, 90vw">
+        <img src="/v3/assets/img/full-640.jpg" srcset="/v3/assets/img/full-640.jpg 640w, /v3/assets/img/full-1024.jpg 1024w" sizes="(min-width: 1000px) 28vw, 90vw" width="640" height="960" alt="" decoding="async">
       </picture>
       <div class="card__body">
         <p class="card__n">Concept 3</p>

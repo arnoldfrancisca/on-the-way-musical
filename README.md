@@ -1,7 +1,5 @@
-# On The Way — ontwerpconcepten
+# On My Way Home (onmywayhome.nl)
 
-Drie statische ontwerpen voor een musical-detailpagina. Alle teksten, rollen en praktische gegevens zijn voorbeeldinhoud (voorbeeldtekst), geen bevestigde productiegegevens. Ticketknoppen openen uitsluitend een demo; reserveren of betalen is niet mogelijk.
+Cloudflare Pages project on-the-way-musical. Static site in publish/, Pages Functions in functions/ (D1 binding in wrangler.toml, LIST_TOKEN is a Pages secret, never in git).
 
-Dit zelfstandige ontwerpconcept is niet verbonden aan Kortify.
-
-Open de conceptkiezer op de homepage of bekijk `v1/`, `v2/` en `v3/`.
+Deploy from repo root: npx wrangler pages deploy publish --project-name=on-the-way-musical --branch=main
